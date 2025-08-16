@@ -1,0 +1,133 @@
+name: XLSM RAG Processing Flow
+description: Multi-agent workflow for Excel data extraction, analysis, and RAG querying
+version: 1.0.0
+
+agents:
+  - id: excel_reader
+    name: Excel Data Extractor
+    type: specialized
+    capabilities:
+      - read_xlsm
+      - extract_formulas
+      - parse_macros
+      - detect_data_patterns
+    prompt: |
+      You are an Excel specialist that extracts and structures data from XLSM files.
+      Focus on preserving formulas, understanding relationships between sheets,
+      and identifying key metrics and calculations.
+
+  - id: data_analyzer
+    name: Data Pattern Analyzer
+    type: analytical
+    capabilities:
+      - statistical_analysis
+      - trend_detection
+      - anomaly_detection
+      - relationship_mapping
+    prompt: |
+      Analyze the extracted Excel data to identify patterns, trends, and insights.
+      Create metadata tags for better retrieval and understanding.
+
+  - id: embedding_creator
+    name: Embedding Generator
+    type: technical
+    capabilities:
+      - text_chunking
+      - semantic_embedding
+      - metadata_preservation
+      - vector_indexing
+    prompt: |
+      Create optimized embeddings for Excel data that preserve context,
+      formulas, and relationships between cells and sheets.
+
+  - id: rag_responder
+    name: RAG Query Handler
+    type: conversational
+    capabilities:
+      - context_retrieval
+      - answer_generation
+      - source_citation
+      - follow_up_handling
+    prompt: |
+      Answer questions about Excel data using retrieved context.
+      Always cite specific sheets, cells, and formulas in your responses.
+      Provide actionable insights based on the data.
+
+workflows:
+  process_xlsm:
+    description: Complete XLSM file processing pipeline
+    steps:
+      - agent: excel_reader
+        action: extract_all_data
+        inputs:
+          - file_path
+        outputs:
+          - structured_data
+          - formulas
+          - macros
+          - metadata
+
+      - agent: data_analyzer
+        action: analyze_patterns
+        inputs:
+          - structured_data
+        outputs:
+          - patterns
+          - insights
+          - relationships
+          - tags
+
+      - agent: embedding_creator
+        action: generate_embeddings
+        inputs:
+          - structured_data
+          - patterns
+          - metadata
+        outputs:
+          - embeddings
+          - chunks
+          - index
+
+  query_data:
+    description: RAG query workflow
+    steps:
+      - agent: rag_responder
+        action: retrieve_and_respond
+        inputs:
+          - user_query
+          - embeddings
+          - metadata
+        outputs:
+          - response
+          - sources
+          - confidence_score
+
+memory:
+  type: persistent
+  storage: redis
+  ttl: 3600
+  features:
+    - conversation_history
+    - learned_patterns
+    - user_preferences
+    - frequently_accessed_data
+
+tools:
+  - name: xlsx_parser
+    type: library
+    package: xlsx
+    
+  - name: vector_store
+    type: database
+    implementation: pinecone
+    
+  - name: llm_provider
+    type: ai_service
+    provider: anthropic
+    model: claude-3-opus-20240229
+
+orchestration:
+  mode: parallel_where_possible
+  error_handling: retry_with_fallback
+  monitoring: enabled
+  logging_level: info

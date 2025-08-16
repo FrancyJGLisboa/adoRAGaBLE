@@ -1,0 +1,153 @@
+name: RAG Factory Test Swarm
+version: 1.0.0
+description: Distributed testing swarm for production RAG Factory validation
+
+swarm:
+  orchestrator:
+    name: Test Orchestrator
+    role: coordinator
+    responsibilities:
+      - Distribute test scenarios
+      - Aggregate results
+      - Generate reports
+      - Manage agent lifecycle
+
+  agents:
+    - id: unit_tester
+      name: Unit Test Agent
+      type: validator
+      focus: component_testing
+      capabilities:
+        - Test individual functions
+        - Validate data transformations
+        - Check error handling
+        - Verify type safety
+
+    - id: integration_tester
+      name: Integration Test Agent
+      type: validator
+      focus: system_integration
+      capabilities:
+        - Test API endpoints
+        - Validate data flow
+        - Check service communication
+        - Verify database operations
+
+    - id: rag_generator_tester
+      name: RAG Generation Agent
+      type: generator
+      focus: end_to_end_generation
+      capabilities:
+        - Generate complete RAG systems
+        - Validate generated code
+        - Test deployment scripts
+        - Verify documentation
+
+    - id: performance_tester
+      name: Performance Test Agent
+      type: load_tester
+      focus: performance_metrics
+      capabilities:
+        - Load testing
+        - Stress testing
+        - Latency measurement
+        - Throughput analysis
+
+    - id: security_auditor
+      name: Security Audit Agent
+      type: auditor
+      focus: security_compliance
+      capabilities:
+        - Vulnerability scanning
+        - Compliance checking
+        - Secret detection
+        - Permission validation
+
+    - id: excel_specialist
+      name: Excel Processing Agent
+      type: specialist
+      focus: excel_rag_testing
+      capabilities:
+        - XLSM file processing
+        - Formula extraction
+        - Macro analysis
+        - Data validation
+
+    - id: deployment_validator
+      name: Deployment Test Agent
+      type: validator
+      focus: deployment_verification
+      capabilities:
+        - Docker validation
+        - Kubernetes testing
+        - Cloud deployment
+        - Infrastructure verification
+
+    - id: cost_analyzer
+      name: Cost Analysis Agent
+      type: analyzer
+      focus: cost_optimization
+      capabilities:
+        - Cost calculation
+        - Resource optimization
+        - Budget validation
+        - ROI analysis
+
+test_scenarios:
+  basic_functionality:
+    priority: critical
+    agents: [unit_tester, integration_tester]
+    tests:
+      - rag_factory_initialization
+      - template_loading
+      - config_validation
+      - stack_selection
+
+  excel_rag_generation:
+    priority: high
+    agents: [rag_generator_tester, excel_specialist]
+    tests:
+      - excel_template_generation
+      - xlsm_processing_pipeline
+      - vector_store_integration
+      - query_functionality
+
+  production_readiness:
+    priority: critical
+    agents: [performance_tester, security_auditor, deployment_validator]
+    tests:
+      - load_handling
+      - security_compliance
+      - deployment_success
+      - monitoring_setup
+
+  cost_accuracy:
+    priority: medium
+    agents: [cost_analyzer]
+    tests:
+      - cost_estimation_accuracy
+      - resource_utilization
+      - scaling_costs
+
+reporting:
+  format: comprehensive
+  outputs:
+    - console
+    - html_report
+    - json_metrics
+    - grafana_dashboard
+  
+  metrics:
+    - test_coverage
+    - pass_rate
+    - performance_benchmarks
+    - security_score
+    - deployment_success_rate
+    - cost_accuracy
+
+thresholds:
+  test_coverage: 90
+  pass_rate: 95
+  performance_latency_ms: 1000
+  security_score: 85
+  deployment_success: 100

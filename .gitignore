@@ -56,3 +56,11 @@ e2b-template-*
 *.temp
 repomix-output.txt
 bun.lockb
+
+# adoRAGable specific - exclude test and development files
+test-*.js
+test-*.html
+test-report.html
+production-readiness-report.html
+package-rag-requirements.json
+.test
